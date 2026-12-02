@@ -40,8 +40,8 @@ Before building, I looked at how established CRM/SaaS platforms handle roles, pe
 
 - **Challenge:** Making template edits apply immediately without re-login. **Fix:** load the user's template fresh on each request instead of trusting the JWT.
 - **Challenge:** Preventing privilege escalation. **Fix:** owners can't change their *own* assignment, templates are org-scoped, and assignees must belong to the same org.
-- **Improvement (from research):** added **field-level permissions** (email/phone visibility) and a **TEAM** visibility option beyond the basic assigned/all.
-- **Improvement:** live search with debounce, and a clean, readable code structure split into typed middleware/helpers.
+- **Improvement (from research):** added **field-level permissions** (email/phone visibility enforced in API responses, search queries, update protection, and CSV exports) and a **TEAM** visibility option beyond the basic assigned/all.
+- **Improvement:** live search with debounce, 1-click demo login accounts, and a modular codebase split into typed middleware, routes, and schemas (`backend/src/middleware`, `backend/src/routes`, `backend/src/types.ts`).
 
 ---
 
@@ -62,11 +62,11 @@ I used AI tools for research, planning, scaffolding, debugging and refactoring. 
 
 ## 6. Features
 
-- Demo login for users across two independent organisations
-- Owner-only permission-template create / edit / assign
+- Demo login (plus 1-click demo account switcher) for users across two independent organisations
+- Owner-only permission-template create / edit / delete / assign
 - Configurable permissions: `leads.view/create/edit/delete/export` + `leadVisibility` (`ASSIGNED` / `TEAM` / `ALL`) + field-level (`email` / `phone`)
-- Permissions evaluated from the assigned template on every API request
-- Lead CRUD, assignment, live search and CSV export (exports respect field permissions)
+- Permissions evaluated from the assigned template on every API request and reflected dynamically in the UI
+- Lead CRUD, assignment, live search and CSV export (exports and search respect field permissions)
 - Record-level visibility enforced in the backend query
 - Backend enforcement for every protected operation + organisation scoping
 
@@ -114,10 +114,12 @@ All demo passwords: `Password123!`
 
 | Organisation | Name | User | Role in demo |
 |---|---|---|---|
-| Acme Sales | Deepak Saini | owner@acme.test | Owner (full access) |
+| Acme Sales | Deepak Saini | owner@acme.test | Owner (full access, ALL visibility) |
+| Acme Sales | Jitender | manager@acme.test | Manager — all leads, delete & export |
+| Acme Sales | Riya Kapoor | senior@acme.test | Senior caller — TEAM leads, create & export |
 | Acme Sales | Vipul | caller@acme.test | Junior caller — assigned leads, no phone field |
-| Acme Sales | Jitender | manager@acme.test | Manager — all leads, export |
 | Bright Sales | Kartik | owner@bright.test | Owner of a second org |
+| Bright Sales | Ananya | rep@bright.test | Sales rep of a second org (assigned leads) |
 
 > Try this: log in as `caller@acme.test` (limited), then as owner change the **Junior Caller** template (e.g. enable *delete* or *phone* field) — the caller's access changes on their next request without re-login.
 

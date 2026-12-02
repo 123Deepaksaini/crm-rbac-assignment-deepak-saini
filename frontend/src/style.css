@@ -30,8 +30,13 @@ button {
     gap: 8px
 }
 
-button:hover {
+button:hover:not(:disabled) {
     border-color: #9aa8c1
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed
 }
 
 button svg,
@@ -47,7 +52,7 @@ button svg,
     border-color: #315be8
 }
 
-.primary:hover {
+.primary:hover:not(:disabled) {
     background: #244bd0;
     color: white
 }
@@ -56,16 +61,67 @@ button svg,
     min-height: 100vh;
     display: grid;
     place-items: center;
+    padding: 24px 16px;
     background: linear-gradient(135deg, #eef2ff, #f8f9fc)
 }
 
-.login-card {
-    width: min(420px, 92vw);
+.login-stack {
+    width: min(460px, 94vw);
+    display: grid;
+    gap: 14px
+}
+
+.login-card,
+.demo-card {
     background: white;
-    padding: 36px;
     border: 1px solid #e6e9f1;
     border-radius: 18px;
     box-shadow: 0 18px 60px #1e2c5012
+}
+
+.login-card {
+    padding: 34px
+}
+
+.demo-card {
+    padding: 18px 20px
+}
+
+.demo-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px
+}
+
+.demo-head small {
+    color: #778198
+}
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+}
+
+.demo-btn {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 9px 11px;
+    text-align: left;
+    font-size: 13px
+}
+
+.demo-btn span {
+    font-weight: 600;
+    color: #172033
+}
+
+.demo-btn small {
+    font-size: 11px;
+    color: #778198
 }
 
 .brand {
@@ -78,7 +134,7 @@ button svg,
 
 .login h1 {
     font: 800 28px Manrope;
-    margin: 30px 0 5px
+    margin: 26px 0 5px
 }
 
 .login p,
@@ -112,12 +168,7 @@ header p {
 .login .primary {
     width: 100%;
     justify-content: center;
-    margin: 22px 0 12px
-}
-
-.login small {
-  display: block;
-  color: #8993a7;
+    margin: 22px 0 6px
 }
 
 .app {
@@ -172,26 +223,50 @@ aside {
     padding: 34px 42px;
     max-width: 1400px;
     width: 100%;
-    margin: auto
+    margin: 0 auto
 }
 
 header,
 .toolbar,
 .actions,
-.panel-head {
+.panel-head,
+.header-right,
+.card-actions {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px
+    gap: 12px
 }
 
 header {
-    margin-bottom: 30px
+    margin-bottom: 18px
 }
 
 header h1 {
     font: 800 27px Manrope;
     margin: 0
+}
+
+.refresh-btn {
+    padding: 7px 12px;
+    font-size: 13px
+}
+
+.perm-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    background: white;
+    border: 1px solid #e6eaf1;
+    border-radius: 11px;
+    padding: 11px 16px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: #4f5c73
+}
+
+.perm-bar b {
+    color: #172033
 }
 
 .pill,
@@ -270,6 +345,29 @@ td small {
     margin-top: 4px
 }
 
+.contact-cell {
+    display: grid;
+    gap: 2px
+}
+
+.restricted-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #9aa5b8;
+    font-size: 12px
+}
+
+.restricted-tag svg {
+    width: 12px;
+    height: 12px
+}
+
+.row-actions {
+    white-space: nowrap;
+    text-align: right
+}
+
 .icon {
     border: 0;
     padding: 7px;
@@ -280,10 +378,33 @@ td small {
     color: #d34a4a
 }
 
+.danger-btn {
+    color: #b83232;
+    border-color: #f2cfcf
+}
+
+.danger-btn:hover:not(:disabled) {
+    background: #fff5f5;
+    border-color: #e29b9b
+}
+
 .empty {
     text-align: center;
     padding: 42px;
     color: #8993a7
+}
+
+.empty-perm {
+    text-align: center;
+    padding: 48px 24px;
+    color: #59657b
+}
+
+.empty-perm svg {
+    width: 28px;
+    height: 28px;
+    color: #8792a7;
+    margin-bottom: 10px
 }
 
 .template-grid {
@@ -346,16 +467,21 @@ td small {
 }
 
 .checks input {
-  width: auto;
+    width: auto
 }
 
 .field-group-title {
-  margin-top: 20px;
+    margin-top: 20px
 }
 
 .fields-note {
-  font-size: 12px;
-  color: #78839a;
+    font-size: 12px;
+    color: #78839a
+}
+
+.card-actions {
+    justify-content: flex-start;
+    margin-top: 12px
 }
 
 .editor form>button {
@@ -408,6 +534,15 @@ td small {
     font-size: 13px
 }
 
+.notice {
+    background: #eefaf4;
+    color: #1c7b50;
+    padding: 11px 14px;
+    border-radius: 9px;
+    margin: 12px 0;
+    font-size: 13px
+}
+
 @media(max-width:760px) {
     .app {
         display: block
@@ -428,7 +563,8 @@ td small {
     }
 
     header {
-        align-items: flex-start
+        align-items: flex-start;
+        flex-direction: column
     }
 
     .toolbar {
@@ -446,5 +582,9 @@ td small {
 
     table {
         min-width: 650px
+    }
+
+    .demo-grid {
+        grid-template-columns: 1fr
     }
 }
