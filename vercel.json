@@ -11,8 +11,7 @@
     "backend": {
       "root": "backend",
       "framework": "express",
-      "entrypoint": "src/app.ts",
-      "buildCommand": "npx prisma generate && npm run build"
+      "entrypoint": "src/vercel.ts"
     }
   },
   "rewrites": [
