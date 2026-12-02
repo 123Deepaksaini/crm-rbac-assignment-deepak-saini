@@ -1,0 +1,450 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #f6f7fb;
+    color: #172033;
+    font-family: 'DM Sans', sans-serif
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit
+}
+
+button {
+    border: 1px solid #dce1eb;
+    background: white;
+    border-radius: 9px;
+    padding: 10px 14px;
+    cursor: pointer;
+    color: #27334a;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px
+}
+
+button:hover {
+    border-color: #9aa8c1
+}
+
+button svg,
+.brand svg,
+.nav svg {
+    width: 17px;
+    height: 17px
+}
+
+.primary {
+    background: #315be8;
+    color: white;
+    border-color: #315be8
+}
+
+.primary:hover {
+    background: #244bd0;
+    color: white
+}
+
+.login {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #eef2ff, #f8f9fc)
+}
+
+.login-card {
+    width: min(420px, 92vw);
+    background: white;
+    padding: 36px;
+    border: 1px solid #e6e9f1;
+    border-radius: 18px;
+    box-shadow: 0 18px 60px #1e2c5012
+}
+
+.brand {
+    font: 800 22px Manrope;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #315be8
+}
+
+.login h1 {
+    font: 800 28px Manrope;
+    margin: 30px 0 5px
+}
+
+.login p,
+header p {
+    color: #778198;
+    margin-top: 4px
+}
+
+.login label,
+.modal label,
+.editor label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 17px 0 7px
+}
+
+.login input,
+.modal input,
+.modal select,
+.modal textarea,
+.editor input,
+.editor select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dce1eb;
+    border-radius: 8px;
+    background: white
+}
+
+.login .primary {
+    width: 100%;
+    justify-content: center;
+    margin: 22px 0 12px
+}
+
+.login small {
+  display: block;
+  color: #8993a7;
+}
+
+.app {
+    min-height: 100vh;
+    display: flex
+}
+
+aside {
+    width: 250px;
+    background: #fff;
+    border-right: 1px solid #e8ebf2;
+    padding: 25px 17px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0
+}
+
+.org {
+    font-size: 12px;
+    color: #8993a7;
+    margin: 22px 10px 12px
+}
+
+.nav {
+    width: 100%;
+    justify-content: flex-start;
+    border: 0;
+    background: transparent;
+    margin: 3px 0;
+    color: #59657b
+}
+
+.nav.active {
+    background: #eef2ff;
+    color: #315be8;
+    font-weight: 700
+}
+
+.bottom {
+    margin-top: auto;
+    border-top: 1px solid #edf0f5;
+    padding: 18px 8px 0;
+    display: grid;
+    gap: 6px
+}
+
+.bottom small {
+    color: #8993a7
+}
+
+.content {
+    padding: 34px 42px;
+    max-width: 1400px;
+    width: 100%;
+    margin: auto
+}
+
+header,
+.toolbar,
+.actions,
+.panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px
+}
+
+header {
+    margin-bottom: 30px
+}
+
+header h1 {
+    font: 800 27px Manrope;
+    margin: 0
+}
+
+.pill,
+.status {
+    background: #eef2ff;
+    color: #315be8;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700
+}
+
+.toolbar {
+    margin-bottom: 18px
+}
+
+.toolbar p {
+    color: #778198
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid #dce1eb;
+    border-radius: 9px;
+    padding: 0 11px;
+    width: min(340px, 100%)
+}
+
+.search svg {
+    width: 17px;
+    color: #8792a7
+}
+
+.search input {
+    border: 0;
+    outline: 0;
+    padding: 11px 0;
+    width: 100%
+}
+
+.table-wrap,
+.panel {
+    background: white;
+    border: 1px solid #e6eaf1;
+    border-radius: 13px;
+    overflow: hidden
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left
+}
+
+th {
+    background: #fafbfe;
+    color: #8792a7;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: 14px 18px
+}
+
+td {
+    padding: 15px 18px;
+    border-top: 1px solid #eef0f5;
+    font-size: 14px
+}
+
+td small {
+    display: block;
+    color: #8993a7;
+    margin-top: 4px
+}
+
+.icon {
+    border: 0;
+    padding: 7px;
+    color: #64718a
+}
+
+.danger {
+    color: #d34a4a
+}
+
+.empty {
+    text-align: center;
+    padding: 42px;
+    color: #8993a7
+}
+
+.template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 15px
+}
+
+.panel {
+    padding: 20px
+}
+
+.panel h3 {
+    margin: 0;
+    font: 700 17px Manrope
+}
+
+.panel p {
+    font-size: 13px;
+    color: #78839a
+}
+
+.perm-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin: 18px 0;
+    color: #59657b;
+    font-size: 13px
+}
+
+.perm-list span {
+    display: flex;
+    gap: 6px;
+    align-items: center
+}
+
+.perm-list svg {
+    width: 14px;
+    color: #279b69
+}
+
+.editor {
+    margin-top: 18px;
+    max-width: 560px
+}
+
+.checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 18px 0
+}
+
+.checks label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0
+}
+
+.checks input {
+  width: auto;
+}
+
+.field-group-title {
+  margin-top: 20px;
+}
+
+.fields-note {
+  font-size: 12px;
+  color: #78839a;
+}
+
+.editor form>button {
+    margin-right: 8px;
+    margin-top: 10px
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #11182788;
+    display: grid;
+    place-items: center;
+    padding: 20px
+}
+
+.modal {
+    width: min(520px, 100%);
+    max-height: 92vh;
+    overflow: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px
+}
+
+.modal h2 {
+    font: 800 22px Manrope;
+    margin: 0 0 18px
+}
+
+.modal label {
+    margin: 12px 0 6px
+}
+
+.modal textarea {
+    min-height: 70px
+}
+
+.modal .actions {
+    justify-content: flex-end;
+    margin-top: 18px
+}
+
+.error {
+    background: #fff0f0;
+    color: #b83232;
+    padding: 11px 14px;
+    border-radius: 9px;
+    margin: 12px 0;
+    font-size: 13px
+}
+
+@media(max-width:760px) {
+    .app {
+        display: block
+    }
+
+    aside {
+        width: 100%;
+        padding: 14px;
+        display: block
+    }
+
+    .bottom {
+        display: none
+    }
+
+    .content {
+        padding: 22px 14px
+    }
+
+    header {
+        align-items: flex-start
+    }
+
+    .toolbar {
+        align-items: stretch;
+        flex-direction: column
+    }
+
+    .actions {
+        flex-wrap: wrap
+    }
+
+    .table-wrap {
+        overflow: auto
+    }
+
+    table {
+        min-width: 650px
+    }
+}

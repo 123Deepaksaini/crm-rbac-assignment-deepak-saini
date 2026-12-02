@@ -1,0 +1,63 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Organisation {
+  id String @id @default(cuid())
+  name String
+  users User[]
+  templates PermissionTemplate[]
+  leads Lead[]
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id String @id @default(cuid())
+  name String
+  email String @unique
+  passwordHash String
+  isOwner Boolean @default(false)
+  organisationId String
+  organisation Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  templateId String?
+  template PermissionTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  assignedLeads Lead[] @relation("LeadAssignee")
+  createdAt DateTime @default(now())
+  @@index([organisationId])
+}
+
+model PermissionTemplate {
+  id String @id @default(cuid())
+  name String
+  permissions Json
+  organisationId String
+  organisation Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  users User[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([organisationId, name])
+  @@index([organisationId])
+}
+
+model Lead {
+  id String @id @default(cuid())
+  name String
+  email String?
+  phone String?
+  company String?
+  status String @default("NEW")
+  notes String?
+  organisationId String
+  organisation Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  assignedToId String?
+  assignedTo User? @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([organisationId, assignedToId])
+}
